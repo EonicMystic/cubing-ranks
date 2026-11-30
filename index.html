@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cubing Ranks</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Blake's Sites">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {}));</script>
 <meta name="description" content="Sum of Ranks and Kinch Ranks for every WCA competitor, by world, continent and country. Updated daily.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cubing Ranks">
@@ -85,10 +93,16 @@
   .err { color: #c0392b; }
   footer { color: var(--muted); font-size: .8rem; text-align: center; margin: 18px 0 8px; }
   a { color: var(--accent); }
+  .appnav { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; font-weight: 600; margin: 0 0 12px; }
+  .appnav a { color: var(--muted); text-decoration: none; }
+  .appnav a:hover { color: var(--accent); }
+  .appnav a[aria-current] { color: var(--accent); }
+  .appnav .home { color: var(--text); margin-right: auto; }
 </style>
 </head>
 <body>
 <main>
+  <nav class="appnav" aria-label="Sites"><a class="home" href="/">← Blake's Sites</a><a href="/pr-streaks/">Streaks</a><a href="/ideal-averages/">Averages</a><a href="/cubing-ranks/" aria-current="page">Ranks</a><a href="/cubing-wrapped/">Wrapped</a></nav>
   <h1>Cubing Ranks</h1>
   <p class="sub" id="stamp">Loading…</p>
   <div class="tabs" role="tablist">
